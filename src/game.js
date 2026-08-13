@@ -19,13 +19,8 @@ function game(dt, totalScore = 10) {
         }
 
         ball.move(dt);
-
         p1.move(dt);
-
-        // console.log(ball.getPosition());
     };
-
-    // Check inputs "W", "S", "UP_ARROW" and "DOWN_ARROW" to move paddle
 
     return {update};
 }
