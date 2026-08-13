@@ -51,12 +51,12 @@ main {
 }
 
 #score-overlay {
+    font-size: min(4vw, 1.5rem);
     position: absolute;
     width: 100%;
     top: 10px;
     display: flex;
     justify-content: space-around;
-    font-size: min(4vw, 1.5rem);
 }
 
 #game-over-overlay {
@@ -77,8 +77,8 @@ main {
 
 #restart {
     background-color: var(--button-colour);
+    border: 2px solid var(--border-colour);
     color: inherit;
     font-family: inherit;
-    border: 2px solid var(--border-colour);
     padding: 0.4rem 1rem;
 }
