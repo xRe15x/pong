@@ -20,22 +20,6 @@ function player(xPos, canvasY) {
         console.log(paddlePos.y);
     };
 
-    // Should probably move this to the ball instead of the player
-    function checkCollision(pos) {
-        if (!pos) {
-            console.warn("No position provided to check for collision");
-            return false;
-        };
-
-        const topLeft = {x: paddlePos.x - paddleSize.x / 2, y: paddlePos.y - paddleSize.y / 2}
-        const bottomRight = {x: paddlePos.x + paddleSize.x / 2, y: paddlePos.y + paddleSize.y / 2};
-
-        if (pos.x < topLeft.x || pos.x > bottomRight.x) return false;
-        if (pos.y < topLeft.y || pos.y > bottomRight.y) return false;
-
-        return true;
-    };
-
     // Listeners for moving paddle
     document.addEventListener("keydown", event => {
         if (moveKeys[event.key]) { // Valid key
