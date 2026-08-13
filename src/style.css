@@ -6,6 +6,7 @@
     --border-colour: rgb(44, 44, 44);
     --text-colour: rgb(160, 160, 160);
     --game-bg-colour: rgb(22, 22, 22);
+    --button-colour: rgb(50, 50, 50);
 }
 
 body {
@@ -55,7 +56,7 @@ main {
     top: 10px;
     display: flex;
     justify-content: space-around;
-    font-size: 1.2rem;
+    font-size: min(4vw, 1.5rem);
 }
 
 #game-over-overlay {
@@ -63,4 +64,21 @@ main {
     top: 0;
     width: 100%;
     height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+#winner {
+    font-size: min(5.5vw, 2rem);
+}
+
+#restart {
+    background-color: var(--button-colour);
+    color: inherit;
+    font-family: inherit;
+    border: 2px solid var(--border-colour);
+    padding: 0.4rem 1rem;
 }
