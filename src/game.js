@@ -20,7 +20,7 @@ function game(dt, totalScore = 10) {
 
         ball.move(dt);
 
-        p1.move();
+        p1.move(dt);
 
         // console.log(ball.getPosition());
     };
