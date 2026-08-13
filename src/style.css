@@ -69,6 +69,8 @@ main {
     justify-content: center;
     align-items: center;
     gap: 1.2rem;
+
+    display: none;
 }
 
 #winner {
