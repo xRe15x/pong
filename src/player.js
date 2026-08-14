@@ -16,18 +16,17 @@ function player(xPos, canvasY) {
         if (futurePosY > canvasY - size.y / 2 || futurePosY < 0 + size.y / 2) { // Don't allow moving outside of map
             console.log("CANNOT MOVE OUT OF BOUNDS");
             return;
-        };
+        }
 
         position.y = futurePosY;
-        console.log(position.y);
-    };
+    }
 
     // Listeners for moving paddle
     document.addEventListener("keydown", event => {
         if (moveKeys[event.key]) { // Valid key
             velocity = moveKeys[event.key]; // Set velocity
             holdingKeys[event.key] = true; // Track held key
-        };
+        }
     });
 
     document.addEventListener("keyup", event => {
@@ -35,8 +34,8 @@ function player(xPos, canvasY) {
             delete holdingKeys[event.key];
             if (Object.values(holdingKeys).length === 0) { // If no valid held keys
                 velocity = 0;
-            };
-        };
+            }
+        }
     });
 
     return {
