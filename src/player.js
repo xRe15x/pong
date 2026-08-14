@@ -11,12 +11,14 @@ function player(xPos, canvasY) {
 
     // Public functions
     function move(dt) {
-        if (paddlePos.y > canvasY - paddleSize.y / 2 || paddlePos.y < 0 + paddleSize.y / 2) { // Don't allow moving outside of map
+        const futurePosY = paddlePos.y + paddleVelocity * dt;
+        //console.log("FUTURE: ", futurePosY)
+        if (futurePosY > canvasY - paddleSize.y / 2 || futurePosY < 0 + paddleSize.y / 2) { // Don't allow moving outside of map
             console.log("CANNOT MOVE OUT OF BOUNDS");
             return;
         };
 
-        paddlePos.y += paddleVelocity * dt;
+        paddlePos.y = futurePosY;
         console.log(paddlePos.y);
     };
 
