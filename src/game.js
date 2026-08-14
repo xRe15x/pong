@@ -16,13 +16,24 @@ function game(dt, totalScore = 10) {
     function update(dt) {
         if (!ball.getPosition()) {
             ball.spawn();
-        }
+        };
 
         ball.move(dt);
         p1.move(dt);
     };
 
-    return {update};
+    function getUIData() {
+        return {
+            ball: {position: ball.getPosition(), size: ball.getSize()},
+            p1: {position: p1.getPosition(), size: p1.getSize()}
+            // Repeat p1 but for p2
+        }
+    };
+
+    return {
+        update,
+        getUIData
+    };
 }
 
 export default game;
