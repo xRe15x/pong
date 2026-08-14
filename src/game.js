@@ -29,17 +29,18 @@ function game(dt, totalScore = 10) {
             return;
         }
 
-        // Check collision for map boundaries
-        if (ball.checkCollision({x: canvas.width / 2, y: 0}, {x: canvas.width, y: 20})) { // Top
-            console.log("HIT TOP MAP ==> BOUNCE")
-        } else if (ball.checkCollision({x: canvas.width / 2, y: canvas.height}, {x: canvas.width, y: 20})) { // Bottom
-            console.log("HIT BOTTOM MAP ==> BOUNCE")
-        } else if (ball.checkCollision({x: 0, y: canvas.height / 2}, {x: 10, y: canvas.height})) { // Left
+        // Check ball against map boundaries
+        const ballPos = ball.getPosition();
+        if (ballPos.x < 0) { // Left
             console.log("HIT LEFT MAP ==> RESET BALL, GIVE POINT TO P2")
             ball.reset();
-        } else if (ball.checkCollision({x: canvas.width, y: canvas.height / 2}, {x: 10, y: canvas.height})) { // Right
+        } else if (ballPos.x > canvas.width) { // Right
             console.log("HIT RIGHT MAP ==> RESET BALL, GIVE POINT TO P1");
             ball.reset();
+        } else if (ballPos.y < 0) { // Top
+            console.log("HIT TOP MAP ==> BOUNCE")
+        } else if (ballPos.y > canvas.height) { // Bottom
+            console.log("HIT BOTTOM MAP ==> BOUNCE")
         }
     }
 
