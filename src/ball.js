@@ -34,14 +34,12 @@ function ball(spawnPos) {
             bottomRight: {x: pos.x + posSize.x / 2, y: pos.y + posSize.y / 2},
         };
 
-        document.getElementById("game").getContext("2d").fillRect(ballPoints.topLeft.x, ballPoints.topLeft.y, 5, 5);
-        document.getElementById("game").getContext("2d").fillRect(ballPoints.bottomRight.x, ballPoints.bottomRight.y, 5, 5);
-
         return true;
     };
 
     return {
         getPosition: () => position,
+        getSize: () => size,
         spawn,
         move,
         checkCollision
