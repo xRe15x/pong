@@ -6,8 +6,8 @@ function game(dt, totalScore = 10) {
     const canvasSize = {x: canvas.width, y: canvas.height};
 
     // Players
-    const p1 = Player(20, canvasSize.y); // User
-    const p2 = null; // AI -> Player(canvasSize.x - 20);
+    const p1 = Player(30, canvasSize.y); // User
+    const p2 = null; // AI -> Player(canvasSize.x - 30);
 
     // Ball
     const ball = Ball({x: canvasSize.x / 2, y: canvasSize.y / 2});
