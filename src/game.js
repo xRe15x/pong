@@ -29,23 +29,22 @@ function game(dt, totalScore = 10) {
         // Check collision for player paddles
         if (ball.checkCollision(p1.getPosition(), p1.getSize())) {
             console.log("HIT PLAYER 1 ==> BOUNCE")
-            ball.reset();
+            ball.bounce(p1.getPosition(), p1.getSize());
             return;
         }
 
         // Check ball against map boundaries
         const ballPos = ball.getPosition();
-        if (ballPos.x < 0) { // Left
-            console.log("HIT LEFT MAP ==> RESET BALL, GIVE POINT TO P2")
+        if (ballPos.x < 0 || ballPos.x > canvas.width) { // Left and right
+            const hitLeft = ballPos.x < 0;
+            if (hitLeft) { // Player 2 gains a point
+
+            } else { // Player 1 gains a point
+                p1.incrementScore();
+            }
             ball.reset();
-        } else if (ballPos.x > canvas.width) { // Right
-            console.log("HIT RIGHT MAP ==> RESET BALL, GIVE POINT TO P1");
-            p1.incrementScore();
-            ball.reset();
-        } else if (ballPos.y < 0) { // Top
-            console.log("HIT TOP MAP ==> BOUNCE")
-        } else if (ballPos.y > canvas.height) { // Bottom
-            console.log("HIT BOTTOM MAP ==> BOUNCE")
+        } else if (ballPos.y < 0 || ballPos.y > canvas.height) { // Top and bottom
+            ball.flipY(); // Apparently for hitting top and bottom you don't need any advanced calculations so flipping the Y will do
         }
     }
 
