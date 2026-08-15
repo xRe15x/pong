@@ -6,6 +6,11 @@ function ball(spawnPos) {
     // Public functions
     function spawn() {
         position = {...spawnPos};
+
+        // Temp reset to velocity
+        velocity.x = -100
+        velocity.y = 0;
+
         console.log("SPAWNED BALL");
     }
 
@@ -39,12 +44,33 @@ function ball(spawnPos) {
         return true;
     }
 
+    function bounce(paddlePos, paddleSize) {
+        // Credits to Richard Carter from his reply in https://gamedev.stackexchange.com/questions/4253/in-pong-how-do-you-calculate-the-balls-direction-when-it-bounces-off-the-paddl
+        // where he explained what he done for his pong games deflections
+
+        const maxAngle = 60;
+
+        const minSpeed = 200;
+        const maxSpeed = 450;
+
+        const paddleNormalY = (paddlePos.y - position.y) / (paddleSize.y / 2); // Get between -1 and 1 where the ball hit the paddle
+        
+        const newAngle = (paddleNormalY * maxAngle) * (Math.PI / 180); // Convert from degrees to radians
+        const newSpeed = minSpeed + Math.abs(paddleNormalY * (maxSpeed - minSpeed)); // Calculate speed and cap it between min and max
+
+        // Cos is better for X and Sin is better for Y for some reason (or maybe its just convention)
+        velocity.x = newSpeed * Math.cos(newAngle);
+        velocity.y = newSpeed * -Math.sin(newAngle);
+    }
+
     return {
         getPosition: () => position,
         getSize: () => size,
+        flipY: () => velocity.y = -velocity.y,
         spawn,
         move,
         checkCollision,
+        bounce,
         reset: () => {
             position = null;
         }
