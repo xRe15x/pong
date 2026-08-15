@@ -15,6 +15,10 @@ function game(dt, totalScore = 10) {
 
     // Public functions
     function update(dt) {
+        if (p1.getScore() >= totalScore) { // WIll do for p2 when i get to it
+            console.log("GAME OVER");
+        }
+
         if (!ball.getPosition()) {
             ball.spawn();
         }
@@ -36,6 +40,7 @@ function game(dt, totalScore = 10) {
             ball.reset();
         } else if (ballPos.x > canvas.width) { // Right
             console.log("HIT RIGHT MAP ==> RESET BALL, GIVE POINT TO P1");
+            p1.incrementScore();
             ball.reset();
         } else if (ballPos.y < 0) { // Top
             console.log("HIT TOP MAP ==> BOUNCE")
@@ -47,7 +52,7 @@ function game(dt, totalScore = 10) {
     function getUIData() {
         return {
             ball: {position: ball.getPosition(), size: ball.getSize()},
-            p1: {position: p1.getPosition(), size: p1.getSize()}
+            p1: {position: p1.getPosition(), size: p1.getSize(), score: p1.getScore()}
             // Repeat p1 but for p2
         }
     }
