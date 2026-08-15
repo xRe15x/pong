@@ -41,6 +41,8 @@ function player(xPos, canvasY) {
     return {
         getPosition: () => position,
         getSize: () => size,
+        getScore: () => score,
+        incrementScore: () => score += 1,
         move
     };
 };
