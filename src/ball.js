@@ -8,7 +8,7 @@ function ball(spawnPos) {
         position = {...spawnPos};
 
         // Temp reset to velocity
-        velocity.x = -100
+        velocity.x = -250
         velocity.y = 0;
 
         console.log("SPAWNED BALL");
@@ -50,7 +50,7 @@ function ball(spawnPos) {
 
         const maxAngle = 60;
 
-        const minSpeed = 200;
+        const minSpeed = 250;
         const maxSpeed = 450;
 
         const paddleNormalY = (paddlePos.y - position.y) / (paddleSize.y / 2); // Get between -1 and 1 where the ball hit the paddle
@@ -68,6 +68,7 @@ function ball(spawnPos) {
     return {
         getPosition: () => position,
         getSize: () => size,
+        getVelocity: () => velocity,
         flipY: () => velocity.y = -velocity.y,
         spawn,
         move,
