@@ -1,4 +1,4 @@
-function player(xPos, canvasY) {
+function player(xPos, canvasY, isAI = false) {
     let score = 0;
 
     const size = {x: 20, y: 80};
@@ -18,25 +18,29 @@ function player(xPos, canvasY) {
             return;
         }
 
+        //console.log(position);
+
         position.y = futurePosY;
     }
 
     // Listeners for moving paddle
-    document.addEventListener("keydown", event => {
-        if (moveKeys[event.key]) { // Valid key
-            velocity = moveKeys[event.key]; // Set velocity
-            holdingKeys[event.key] = true; // Track held key
-        }
-    });
-
-    document.addEventListener("keyup", event => {
-        if (moveKeys[event.key]) {
-            delete holdingKeys[event.key];
-            if (Object.values(holdingKeys).length === 0) { // If no valid held keys
-                velocity = 0;
+    if (!isAI) {
+        document.addEventListener("keydown", event => {
+            if (moveKeys[event.key]) { // Valid key
+                velocity = moveKeys[event.key]; // Set velocity
+                holdingKeys[event.key] = true; // Track held key
             }
-        }
-    });
+        });
+
+        document.addEventListener("keyup", event => {
+            if (moveKeys[event.key]) {
+                delete holdingKeys[event.key];
+                if (Object.values(holdingKeys).length === 0) { // If no valid held keys
+                    velocity = 0;
+                }
+            }
+        });
+    }
 
     return {
         getPosition: () => position,
