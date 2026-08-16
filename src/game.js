@@ -1,5 +1,6 @@
 import Player from "./player.js";
 import Ball from "./ball.js";
+import AI from "./ai.js";
 
 function game(dt, totalScore = 10) {
     const canvas = document.getElementById("game"); // Get canvas for logic purposes only
@@ -7,7 +8,7 @@ function game(dt, totalScore = 10) {
 
     // Players
     const p1 = Player(30, canvasSize.y); // User
-    const p2 = null; // AI -> Player(canvasSize.x - 30);
+    const p2 = AI([canvasSize.x - 30, canvasSize.y]); // AI
 
     // Ball
     const ball = Ball({x: canvasSize.x / 2, y: canvasSize.y / 2});
@@ -15,7 +16,7 @@ function game(dt, totalScore = 10) {
 
     // Public functions
     function update(dt) {
-        if (p1.getScore() >= totalScore) { // WIll do for p2 when i get to it
+        if (p1.getScore() >= totalScore || p2.player.getScore() >= totalScore) { // WIll do for p2 when i get to it
             console.log("GAME OVER");
         }
 
@@ -25,11 +26,22 @@ function game(dt, totalScore = 10) {
 
         ball.move(dt);
         p1.move(dt);
+        p2.player.move(dt);
         
         // Check collision for player paddles
-        if (ball.checkCollision(p1.getPosition(), p1.getSize())) {
+        const p1Pos = p1.getPosition();
+        const p1Size = p1.getSize();
+
+        const p2Pos = p2.player.getPosition();
+        const p2Size = p2.player.getSize();
+
+        if (ball.checkCollision(p1Pos, p1Size)) { // Player 1
             console.log("HIT PLAYER 1 ==> BOUNCE")
-            ball.bounce(p1.getPosition(), p1.getSize());
+            ball.bounce(p1Pos, p1Size);
+            return;
+        } else if (ball.checkCollision(p2Pos, p2Size)) { // Player 2
+            console.log("HIT PLAYER 2 ==> BOUNCE");
+            ball.bounce(p2Pos, p2Size);
             return;
         }
 
@@ -38,7 +50,7 @@ function game(dt, totalScore = 10) {
         if (ballPos.x < 0 || ballPos.x > canvas.width) { // Left and right
             const hitLeft = ballPos.x < 0;
             if (hitLeft) { // Player 2 gains a point
-
+                p2.player.incrementScore();
             } else { // Player 1 gains a point
                 p1.incrementScore();
             }
@@ -51,8 +63,8 @@ function game(dt, totalScore = 10) {
     function getUIData() {
         return {
             ball: {position: ball.getPosition(), size: ball.getSize()},
-            p1: {position: p1.getPosition(), size: p1.getSize(), score: p1.getScore()}
-            // Repeat p1 but for p2
+            p1: {position: p1.getPosition(), size: p1.getSize(), score: p1.getScore()},
+            p2: {position: p2.player.getPosition(), size: p2.player.getSize(), score: p2.player.getScore()}
         }
     }
 
