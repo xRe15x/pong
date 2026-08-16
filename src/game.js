@@ -26,7 +26,7 @@ function game(dt, totalScore = 10) {
 
         ball.move(dt);
         p1.move(dt);
-        p2.player.move(dt);
+        p2.move(ball.getPosition(), ball.getVelocity(), dt);
         
         // Check collision for player paddles
         const p1Pos = p1.getPosition();
