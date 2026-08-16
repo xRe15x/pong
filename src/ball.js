@@ -1,6 +1,6 @@
 function ball(spawnPos) {
     let position = null; // Null means the ball has not yet spawned, otherwise it's {x: int, y: int};
-    const velocity = {x: -100, y: 0};
+    const velocity = {x: 0, y: 0};
     const size = {x: 10, y: 10};
 
     // Public functions
@@ -58,8 +58,10 @@ function ball(spawnPos) {
         const newAngle = (paddleNormalY * maxAngle) * (Math.PI / 180); // Convert from degrees to radians
         const newSpeed = minSpeed + Math.abs(paddleNormalY * (maxSpeed - minSpeed)); // Calculate speed and cap it between min and max
 
-        // Cos is better for X and Sin is better for Y for some reason (or maybe its just convention)
-        velocity.x = newSpeed * Math.cos(newAngle);
+        const isRightPaddle = position.x < paddlePos.x ? -1 : 1;
+
+        // Change angle back to X and Y
+        velocity.x = newSpeed * Math.cos(newAngle) * isRightPaddle;
         velocity.y = newSpeed * -Math.sin(newAngle);
     }
 
