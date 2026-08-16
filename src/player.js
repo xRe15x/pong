@@ -5,7 +5,7 @@ function player(xPos, canvasY, isAI = false) {
     let position = {x: xPos, y: canvasY / 2}; // Y position
     let velocity = 0;
 
-    const moveVelocity = 250;
+    const moveVelocity = 300;
     const moveKeys = {w: -moveVelocity, ArrowUp: -moveVelocity, s: moveVelocity, ArrowDown: moveVelocity}; // Valid keys and the velocity to be set to on key down
     const holdingKeys = []; // For tracking held keys
 
@@ -45,6 +45,8 @@ function player(xPos, canvasY, isAI = false) {
         getSize: () => size,
         getScore: () => score,
         incrementScore: () => score += 1,
+        getMoveVelocity: () => moveVelocity,
+        setVelocity: (vel) => velocity = vel,
         move
     };
 };
