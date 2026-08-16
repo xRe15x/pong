@@ -2,23 +2,21 @@ function player(xPos, canvasY, isAI = false) {
     let score = 0;
 
     const size = {x: 20, y: 80};
-    let position = {x: xPos, y: canvasY / 2 - size.y / 2}; // Y position
+    let position = {x: xPos, y: canvasY / 2}; // Y position
     let velocity = 0;
 
-    const moveVelocity = 300;
+    const moveVelocity = 250;
     const moveKeys = {w: -moveVelocity, ArrowUp: -moveVelocity, s: moveVelocity, ArrowDown: moveVelocity}; // Valid keys and the velocity to be set to on key down
     const holdingKeys = []; // For tracking held keys
 
     // Public functions
     function move(dt) {
         const futurePosY = position.y + velocity * dt;
-        //console.log("FUTURE: ", futurePosY)
+        
         if (futurePosY > canvasY - size.y / 2 || futurePosY < 0 + size.y / 2) { // Don't allow moving outside of map
             console.log("CANNOT MOVE OUT OF BOUNDS");
             return;
         }
-
-        //console.log(position);
 
         position.y = futurePosY;
     }
